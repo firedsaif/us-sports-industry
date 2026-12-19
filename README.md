@@ -71,6 +71,11 @@ Search for **`data-count=`** and change the numbers inside the quotes.
 ### Change the email, Instagram or Facebook links
 Search for **`mailto:`**, **`instagram.com`** or **`facebook.com`**.
 
+### Change the Meta Pixel (Facebook / Instagram ads)
+Search for **`1444347284434756`** and replace it with the new pixel ID. It appears in **two** places.
+
+The site reports these to Meta: `PageView` (visit), `ViewContent` (opened a design), `AddToCart` (added to the order list) and `Contact` (clicked through to WhatsApp).
+
 ### Other things you can edit the same way
 - Sizes in the pop-up: search **`const SIZES`**
 - Extra sports listed on the "Any sport" card: search **`const OTHER_SPORTS`**
