@@ -27,14 +27,14 @@ Search (Ctrl + F) for the words in **bold** to jump straight to the right place.
 Search for **`const CATEGORIES`**. Each line has a `price:` — just change the number (US dollars, per kit):
 
 ```js
-{ id:"soccer",     name:"Soccer Kits",   cover:"k01", price:24 },
-{ id:"jerseys",    name:"Jerseys",       cover:"k05", price:16 },
-{ id:"basketball", name:"Basketball",    cover:"k18", price:23 },
-{ id:"women",      name:"Women's Kits",  cover:"k08", price:23 },
+{ id:"soccer",     name:"Soccer Kits",   cover:"k01", price:25, about:"..." },
+{ id:"jerseys",    name:"Jerseys",       cover:"k05", price:16, about:"..." },
+{ id:"basketball", name:"Basketball",    cover:"k18", price:23, about:"..." },
+{ id:"women",      name:"Women's Kits",  cover:"k08", price:23, about:"..." },
 ```
 
-The new prices update everywhere automatically (cards, pop-up, order list and the WhatsApp message).
-The headline text near the top also mentions "from $24 / from $16" — search **`Soccer kits from`** to update it, and **`Soccer kits $24`** for the free-shipping panel.
+The new prices update everywhere automatically (headline, panels, cards, pop-up, order list and the WhatsApp message).
+The `about:` text is the short description of each type of wear, shown above the designs. The ticked list next to it (names, numbers, colours…) is **`const CUSTOM`**.
 
 ### Add, remove or rename a design
 Search for **`const TEMPLATES`**. Each design is one line:
@@ -54,7 +54,7 @@ To **remove** one: delete its whole line.
 ### Add a new photo
 1. Go to the **`assets/kits`** folder here on GitHub.
 2. Click **Add file → Upload files**, drag the photo in, and click **Commit changes**.
-3. Use a simple name like `k22.jpg` and use that name (`k22`) in `const TEMPLATES`.
+3. Use a simple name like `k51.jpg` and use that name (`k51`) in `const TEMPLATES`.
 
 Photos look best as **.jpg**, roughly square, on a **white background**, around 1000–1100 px wide.
 

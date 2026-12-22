@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>U.S. Sports Industry — Custom Sportswear for Every Sport</title>
-<meta name="description" content="Fully custom soccer kits, jerseys, basketball uniforms and sportswear for every sport. Pick a design, make it yours, order on WhatsApp." />
+<meta name="description" content="Complete sublimation soccer uniforms, jerseys, basketball sets and sportswear for every sport. Custom name, number, design, colours and logo. Order on WhatsApp." />
 <link rel="icon" href="assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -209,6 +209,23 @@ img{display:block;max-width:100%}
 .card.hidden{display:none}
 .shop-note{margin-top:44px;padding:22px 24px;border-radius:18px;border:1.5px dashed var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .shop-note p{font-weight:600;max-width:640px;line-height:1.5}
+
+/* what you get panel */
+.custom{margin-bottom:36px;border-radius:clamp(18px,2vw,28px);background:#fff;border:1px solid var(--line);overflow:hidden}
+.custom-top{display:grid;gap:24px;padding:clamp(22px,3.4vw,48px)}
+@media(min-width:900px){.custom-top{grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}}
+.custom h3.d{font-size:clamp(30px,4vw,62px);line-height:.95}
+.custom .red{color:var(--red)}
+.custom-top p{color:var(--muted);line-height:1.55;margin-top:16px;max-width:460px}
+.custom-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.custom-list li{display:flex;gap:9px;align-items:center;font-weight:700;font-size:clamp(14px,1.3vw,17px);line-height:1.25}
+.custom-list svg{width:20px;height:20px;flex:none;color:var(--red)}
+.wears{display:grid;border-top:1px solid var(--line)}
+@media(min-width:600px){.wears{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.wears{grid-template-columns:repeat(4,1fr)}}
+.wear{padding:20px clamp(22px,2vw,28px);box-shadow:0 0 0 .5px var(--line)}
+.wear h4{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:800}
+.wear p{color:var(--muted);font-size:14px;line-height:1.5;margin-top:8px}
 
 /* order steps */
 .order{background:var(--ink);color:#fff;padding:clamp(96px,14vw,170px) 0;position:relative;overflow:hidden}
@@ -483,7 +500,7 @@ fbq('track', 'PageView');
   </div>
   <div class="hreveal" id="hreveal">
     <h1 class="d" id="heroTitle" data-split><span class="line">We make</span><span class="line"><span class="red">every</span> kit.</span></h1>
-    <p id="heroP">Soccer kits from $24, jerseys from $16 — fully custom, with <b>free shipping worldwide</b>. Order in one tap on WhatsApp.</p>
+    <p id="heroP">Complete sublimation soccer uniforms <span data-price="soccer">$25</span>, jerseys <span data-price="jerseys">$16</span>. Custom name, number, design, colours and logo, with <b>free shipping worldwide</b>. Order in one tap on WhatsApp.</p>
     <div class="ctas" id="heroCtas">
       <a href="#shop" class="btn btn-red">Browse designs
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -532,7 +549,7 @@ fbq('track', 'PageView');
         <ul>
           <li><svg><use href="#i-check"/></svg>Every order ships free — no minimum, no hidden fees</li>
           <li><svg><use href="#i-check"/></svg>Delivered to your door, wherever your team plays</li>
-          <li><svg><use href="#i-check"/></svg>Soccer kits $24 · Jerseys $16 · Basketball &amp; women's kits $23</li>
+          <li><svg><use href="#i-check"/></svg><span>Soccer uniforms <span data-price="soccer">$25</span> · Jerseys <span data-price="jerseys">$16</span> · Basketball <span data-price="basketball">$23</span> · Women's kits <span data-price="women">$23</span></span></li>
         </ul>
         <a class="btn btn-red" data-wa="Hi U.S. Sports Industry! I'd like to order custom kits with free worldwide shipping." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Start your order</a>
       </div>
@@ -563,6 +580,17 @@ fbq('track', 'PageView');
         <h2 class="d">Start<br/>here.</h2>
       </div>
       <p>Every design is a starting point, not a final product. Pick one you like and we'll change anything — colours, pattern, logo, names, numbers — until it's exactly yours.</p>
+    </div>
+    <!-- WHAT YOU GET / EVERYTHING IS CUSTOM -->
+    <div class="custom">
+      <div class="custom-top">
+        <div>
+          <h3 class="d">Complete sublimation uniforms <span class="red"><span data-price="soccer">$25</span></span></h3>
+          <p>Every soccer uniform is fully personalised at that price. Change anything, change everything — it's all your choice.</p>
+        </div>
+        <ul class="custom-list" id="customList"></ul>
+      </div>
+      <div class="wears" id="wears"></div>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -720,15 +748,46 @@ fbq('track', 'PageView');
 const WHATSAPP = "14069643039";
 
 const CATEGORIES = [
-  { id:"soccer",     name:"Soccer Kits",   cover:"k01", price:24 },
-  { id:"jerseys",    name:"Jerseys",       cover:"k05", price:16 },
-  { id:"basketball", name:"Basketball",    cover:"k18", price:23 },
-  { id:"women",      name:"Women's Kits",  cover:"k08", price:23 },
+  { id:"soccer",     name:"Soccer Kits",   cover:"k01", price:25, about:"Complete sublimation uniform. Pick any design, then add your own names, numbers, colours and logo." },
+  { id:"jerseys",    name:"Jerseys",       cover:"k05", price:16, about:"Sublimated jersey on its own, with your name, number, colours, logo and pattern." },
+  { id:"basketball", name:"Basketball",    cover:"k18", price:23, about:"Matching sublimated jersey and shorts, with your team name, numbers, colours and logo." },
+  { id:"women",      name:"Women's Kits",  cover:"k08", price:23, about:"Sublimated kit in a women's fit, with the same freedom to change every detail." },
 ];
+// ticked list in the "Complete sublimation uniforms" panel
+const CUSTOM = ["Your player names","Your numbers","Your design & pattern","Your colours","Your logo & crest","Anything else you want"];
 const OTHER_SPORTS = ["Cricket","Rugby","Volleyball","Hockey","American Football","Baseball","Tracksuits","Training Wear","Hoodies"];
 
 // prices are per kit and come from the template's category (CATEGORIES above)
 const TEMPLATES = [
+  { img:"k22", name:"Lime Strike Kit",          cat:"soccer",     desc:"Lime green shirt with black centre stripes and black shorts." },
+  { img:"k23", name:"Crimson Camo Kit",         cat:"soccer",     desc:"Deep red camo-print shirt with gold trim and black shorts." },
+  { img:"k24", name:"Black Contour Kit",        cat:"soccer",     desc:"Black shirt with a fine line pattern, gold collar and gold side panels." },
+  { img:"k25", name:"Purple Diamond Kit",       cat:"soccer",     desc:"Purple shirt with an overlapping diamond print and black shorts." },
+  { img:"k26", name:"Ice Blue Kit",             cat:"soccer",     desc:"Pale blue shirt with royal blue sleeve panels and royal shorts." },
+  { img:"k27", name:"Magenta Burst Kit",        cat:"soccer",     desc:"Black kit with bright magenta brush-stroke sleeves." },
+  { img:"k28", name:"Neon Fade Kit",            cat:"soccer",     desc:"Aqua and pink fade with fine geometric lines on the shirt." },
+  { img:"k29", name:"All Black Kit",            cat:"soccer",     desc:"Clean black shirt and shorts, ready for your own details." },
+  { img:"k30", name:"Black & White Stripe Kit", cat:"soccer",     desc:"Bold black and white stripes with a polo collar, black shorts and white socks." },
+  { img:"k31", name:"Blue Flourish Kit",        cat:"soccer",     desc:"Black shirt with electric blue scrollwork, black shorts and blue socks." },
+  { img:"k32", name:"Green Sunstone Kit",       cat:"soccer",     desc:"Green shirt with a carved-stone print, white shorts and green socks." },
+  { img:"k33", name:"Red Wave Kit",             cat:"soccer",     desc:"Red and white waves with navy trim, navy shorts and red socks." },
+  { img:"k34", name:"Red Checker Kit",          cat:"soccer",     desc:"Red and white checks with blue side panels, white shorts and red socks." },
+  { img:"k35", name:"Teal Brush Kit",           cat:"soccer",     desc:"White shirt with a teal brush-stroke chest, teal shorts and socks." },
+  { img:"k36", name:"Red & Teal Kit",           cat:"soccer",     desc:"Red shirt with a tonal wave print, teal shorts and red socks." },
+  { img:"k37", name:"Navy Geo Polo Kit",        cat:"soccer",     desc:"Navy geometric print with a white polo collar, white shorts and navy socks." },
+  { img:"k38", name:"Mint Kit",                 cat:"soccer",     desc:"All-mint kit with slim red, white and blue trim." },
+  { img:"k39", name:"Yellow & Blue Kit",        cat:"soccer",     desc:"Yellow shirt with a tonal print, blue shorts and yellow socks." },
+  { img:"k40", name:"White & Maroon Kit",       cat:"soccer",     desc:"White shirt with maroon and gold trim, maroon shorts and red socks." },
+  { img:"k41", name:"Red & Navy Pinstripe Kit", cat:"soccer",     desc:"Red shirt with gold pinstripes, navy sleeves and shorts, and red socks." },
+  { img:"k42", name:"White & Orange Kit",       cat:"soccer",     desc:"White shirt with an orange brushed chest band, orange shorts and socks." },
+  { img:"k43", name:"Orange & Black Kit",       cat:"soccer",     desc:"Bright orange shirt with black trim, black shorts and orange socks." },
+  { img:"k44", name:"Retro Chevron Kit",        cat:"soccer",     desc:"White shirt with a black, red and gold chevron, black shorts and white socks." },
+  { img:"k45", name:"Navy & Turquoise Kit",     cat:"soccer",     desc:"Navy shirt with turquoise dashes, turquoise shorts and navy socks." },
+  { img:"k46", name:"Royal Zigzag Kit",         cat:"soccer",     desc:"Royal blue shirt with a tonal zigzag weave, white shorts and blue socks." },
+  { img:"k47", name:"Black, Green & Gold Kit",  cat:"soccer",     desc:"Black kit with green and yellow side flashes." },
+  { img:"k48", name:"Sky & White Stripe Kit",   cat:"soccer",     desc:"Sky blue and white stripes with navy shorts and black socks." },
+  { img:"k49", name:"Pink & Sky Blend Kit",     cat:"soccer",     desc:"Pink and sky blue blended print with black shorts and pink socks." },
+  { img:"k50", name:"Red & Navy Cross Kit",     cat:"soccer",     desc:"Red shirt with a navy and white cross, white shorts and red socks." },
   { img:"k01", name:"Classic Stripes Kit",    cat:"soccer",     desc:"Red & white striped shirt with navy shorts and matching socks." },
   { img:"k02", name:"Violet Sash Kit",        cat:"soccer",     desc:"Deep purple kit with a bold pink sash and halftone detail." },
   { img:"k06", name:"Prism Kit",              cat:"soccer",     desc:"Full kit with a geometric prism print across shirt, shorts and socks." },
@@ -779,6 +838,9 @@ if("scrollRestoration" in history) history.scrollRestoration = "manual";
 scrollTo(0,0);
 
 $$("[data-wa]").forEach(a=>a.href = waLink(a.dataset.wa));
+$$("[data-price]").forEach(el=>el.textContent = money(catPrice(el.dataset.price)));
+$("#customList").innerHTML = CUSTOM.map(t=>`<li><svg><use href="#i-check"/></svg>${esc(t)}</li>`).join("");
+$("#wears").innerHTML = CATEGORIES.map(c=>`<div class="wear"><h4>${esc(c.name)}<span>${money(c.price)}</span></h4><p>${esc(c.about)}</p></div>`).join("");
 $("#year").textContent = new Date().getFullYear();
 
 /* marquee content */
@@ -944,7 +1006,7 @@ function openModal(i){
   $("#mCat").textContent = catName(current.cat);
   $("#mTitle").textContent = current.name;
   $("#mPrice").textContent = money(catPrice(current.cat));
-  $("#mDesc").textContent = current.desc + " This is a template — every colour, logo, name and number can be changed.";
+  $("#mDesc").textContent = current.desc + " Made with complete sublimation printing. The design shown is only a starting point: the name, number, colours, pattern and logo or crest are all changed to yours.";
   $("#mSizes").innerHTML = SIZES.map(s=>`<button type="button" class="size" data-s="${s}">${s}</button>`).join("");
   $("#mColors").value=""; $("#mTeam").value=""; $("#mNotes").value=""; $("#mQty").value=1;
   updateModalWa();
@@ -1035,7 +1097,9 @@ $$("[data-loop]").forEach(row=>loopAxis(row,+row.dataset.loop,+row.dataset.speed
 function buildWall(el,mode,accents){
   const t = Math.min(Math.max(innerWidth*.15,110),250);
   const n = mode==="cols" ? Math.ceil(innerWidth*1.45/t)+1 : Math.ceil(innerHeight*1.4/t)+1;
-  const ids = TEMPLATES.map(x=>x.img);
+  // an even spread of at most 20 designs, so the page stays light however many are in the shop
+  const step = Math.max(1,TEMPLATES.length/20);
+  const ids = Array.from({length:Math.min(20,TEMPLATES.length)},(_,i)=>TEMPLATES[Math.floor(i*step)].img);
   let html="";
   for(let i=0;i<n;i++){
     const off=i*3%ids.length, list=ids.slice(off).concat(ids.slice(0,off));
