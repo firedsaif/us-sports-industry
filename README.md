@@ -54,7 +54,7 @@ To **remove** one: delete its whole line.
 ### Add a new photo
 1. Go to the **`assets/kits`** folder here on GitHub.
 2. Click **Add file → Upload files**, drag the photo in, and click **Commit changes**.
-3. Use a simple name like `k51.jpg` and use that name (`k51`) in `const TEMPLATES`.
+3. Use a simple name like `k133.jpg` and use that name (`k133`) in `const TEMPLATES`.
 
 Photos look best as **.jpg**, roughly square, on a **white background**, around 1000–1100 px wide.
 

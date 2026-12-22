@@ -207,6 +207,8 @@ img{display:block;max-width:100%}
 .card-price{font-weight:800;font-size:13px;white-space:nowrap;padding-top:2px}
 @media(max-width:600px){.card-price{display:none}.card-badge{display:none}}
 .card.hidden{display:none}
+.more{display:flex;justify-content:center;margin-top:36px}
+.more [hidden]{display:none}
 .shop-note{margin-top:44px;padding:22px 24px;border-radius:18px;border:1.5px dashed var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .shop-note p{font-weight:600;max-width:640px;line-height:1.5}
 
@@ -594,6 +596,7 @@ fbq('track', 'PageView');
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn btn-ink" id="moreBtn"></button></div>
     <div class="shop-note">
       <p>Playing a different sport, or have your own idea? Send us a sketch or reference picture — we'll design it from scratch.</p>
       <a class="btn btn-ink" data-wa="Hi! I have my own design idea for custom sportswear. Can you help?" target="_blank" rel="noopener">
@@ -759,6 +762,55 @@ const OTHER_SPORTS = ["Cricket","Rugby","Volleyball","Hockey","American Football
 
 // prices are per kit and come from the template's category (CATEGORIES above)
 const TEMPLATES = [
+  { img:"k51", name:"Pastel Shard Kit",          cat:"soccer",     desc:"Teal, peach and coral shapes on a white shirt with navy shorts." },
+  { img:"k52", name:"Teal Volt Kit",             cat:"soccer",     desc:"Deep teal shirt with neon green and white graphics, teal shorts and socks." },
+  { img:"k53", name:"Red Lightning Kit",         cat:"soccer",     desc:"Black shirt with jagged red bolts and black shorts with red hems." },
+  { img:"k54", name:"Blue Lightning Kit",        cat:"soccer",     desc:"Royal blue shirt with light blue lightning graphics and royal shorts." },
+  { img:"k55", name:"Red Slash Kit",             cat:"soccer",     desc:"Red and white shirt with angled stripes, matching shorts and white socks." },
+  { img:"k56", name:"Maroon Split Kit",          cat:"soccer",     desc:"Half white, half maroon shirt with a torn-edge split and matching shorts." },
+  { img:"k57", name:"Neon Chevron Kit",          cat:"soccer",     desc:"Neon yellow shirt with fine green chevrons, green shorts and neon socks." },
+  { img:"k58", name:"Aqua Fade Kit",             cat:"soccer",     desc:"Mint to teal fade with shoulder graphics, black shorts and teal socks." },
+  { img:"k59", name:"Navy & Red Raglan Kit",     cat:"soccer",     desc:"Navy pinstripe shirt with red sleeves, white trim and navy shorts." },
+  { img:"k60", name:"Black Marble Kit",          cat:"soccer",     desc:"Black shirt with flowing grey marble lines and black shorts." },
+  { img:"k61", name:"Red Marble Kit",            cat:"soccer",     desc:"Red shirt with flowing white marble lines and black shorts." },
+  { img:"k62", name:"Orange Marble Kit",         cat:"soccer",     desc:"Orange shirt with flowing white marble lines and black shorts." },
+  { img:"k63", name:"Aqua Stripe Kit",           cat:"soccer",     desc:"Aqua shirt with a navy centre stripe, navy shorts and aqua socks." },
+  { img:"k64", name:"Aqua Stripe Number Kit",    cat:"soccer",     desc:"Aqua shirt with a navy centre stripe and bold front and back numbers." },
+  { img:"k65", name:"Red Geo Knit Kit",          cat:"soccer",     desc:"Red shirt with a tonal geometric pattern, white collar and white shorts." },
+  { img:"k66", name:"Orange Pinstripe Kit",      cat:"soccer",     desc:"Bright orange kit with red pinstripes and royal blue trim." },
+  { img:"k67", name:"Gold Splash Kit",           cat:"soccer",     desc:"White shirt with gold checks and splashes, black shorts." },
+  { img:"k68", name:"Gold Splash Plain Kit",     cat:"soccer",     desc:"The gold check and splash design, left clear for your own details." },
+  { img:"k69", name:"Red & White Collar Kit",    cat:"soccer",     desc:"All-red kit with a white collar panel and white cuffs." },
+  { img:"k70", name:"White & Royal Panel Kit",   cat:"soccer",     desc:"White shirt with royal blue collar and side panels, black shorts." },
+  { img:"k71", name:"Purple Blaze Kit",          cat:"soccer",     desc:"Purple shirt with a gold brushed chest band and white shorts." },
+  { img:"k72", name:"Purple Blaze Front Kit",    cat:"soccer",     desc:"Purple and gold brushed design, shown close up from the front." },
+  { img:"k73", name:"Navy Blaze Kit",            cat:"soccer",     desc:"Navy shirt with a blue and pink brushed chest band and white shorts." },
+  { img:"k74", name:"Orange Blaze Kit",          cat:"soccer",     desc:"All-orange kit with a gold brushed chest band." },
+  { img:"k75", name:"Navy & Pink Line Kit",      cat:"soccer",     desc:"Navy kit with hot pink centre stripes and pink hems." },
+  { img:"k76", name:"Turquoise Line Kit",        cat:"soccer",     desc:"Turquoise shirt with navy centre stripes and navy shorts." },
+  { img:"k77", name:"Lime Line Kit",             cat:"soccer",     desc:"Lime shirt with black centre stripes, left clear for your own details." },
+  { img:"k78", name:"Lime Strike Full Kit",      cat:"soccer",     desc:"Lime green and black shirt and shorts with matching black socks." },
+  { img:"k79", name:"Blue Camo Kit",             cat:"soccer",     desc:"Blue camo-print shirt with white trim and black shorts." },
+  { img:"k80", name:"Royal Block Kit",           cat:"soccer",     desc:"Royal blue kit with tonal striped blocks and white shoulder flashes." },
+  { img:"k81", name:"Sky Panel Kit",             cat:"soccer",     desc:"Sky blue kit with layered light and dark panels." },
+  { img:"k82", name:"Silver Diamond Kit",        cat:"soccer",     desc:"White shirt with a silver diagonal print and black shorts." },
+  { img:"k83", name:"Yellow Diamond Kit",        cat:"soccer",     desc:"Yellow shirt with an amber diagonal print and black shorts." },
+  { img:"k84", name:"Black Contour Plain Kit",   cat:"soccer",     desc:"Black line-pattern shirt with gold trim, left clear for your own details." },
+  { img:"k85", name:"Royal Star Polo Kit",       cat:"soccer",     desc:"Royal blue polo shirt with a tonal star print and royal shorts." },
+  { img:"k86", name:"White Star Polo Kit",       cat:"soccer",     desc:"White polo shirt with a tonal star print and white shorts." },
+  { img:"k87", name:"Black Star Polo Kit",       cat:"soccer",     desc:"Black polo shirt with a grey star print and black shorts." },
+  { img:"k88", name:"Yellow Star Polo Kit",      cat:"soccer",     desc:"Yellow polo shirt with a tonal star print and yellow shorts." },
+  { img:"k89", name:"Yellow & Black Collar Kit", cat:"soccer",     desc:"Yellow shirt with a black collar panel and cuffs, black shorts." },
+  { img:"k90", name:"Red V-Neck Kit",            cat:"soccer",     desc:"Clean red kit with a white striped collar and white side panels." },
+  { img:"k91", name:"White & Mint Kit",          cat:"soccer",     desc:"White shirt with mint collar and side panels, black shorts." },
+  { img:"k92", name:"White & Blue Kit",          cat:"soccer",     desc:"Clean white shirt with royal blue trim and royal shorts." },
+  { img:"k93", name:"Ice Blue Front Kit",        cat:"soccer",     desc:"Pale blue shirt with royal sleeve panels, shown close up from the front." },
+  { img:"k94", name:"Red & Amber Kit",           cat:"soccer",     desc:"Red shirt with orange and black sleeve panels, black shorts." },
+  { img:"k95", name:"Green & Navy Kit",          cat:"soccer",     desc:"Bright green shirt with navy sleeve panels and navy shorts." },
+  { img:"k96", name:"Orange Piped Kit",          cat:"soccer",     desc:"Orange shirt with black piping and black shorts." },
+  { img:"k97", name:"White Piped Kit",           cat:"soccer",     desc:"White shirt with black piping and black shorts." },
+  { img:"k98", name:"Black & White Trim Kit",    cat:"soccer",     desc:"Black shirt with black shorts and white side trim." },
+  { img:"k99", name:"White & Black Classic Kit", cat:"soccer",     desc:"Plain white shirt with black trim, black shorts and white socks." },
   { img:"k22", name:"Lime Strike Kit",          cat:"soccer",     desc:"Lime green shirt with black centre stripes and black shorts." },
   { img:"k23", name:"Crimson Camo Kit",         cat:"soccer",     desc:"Deep red camo-print shirt with gold trim and black shorts." },
   { img:"k24", name:"Black Contour Kit",        cat:"soccer",     desc:"Black shirt with a fine line pattern, gold collar and gold side panels." },
@@ -788,6 +840,35 @@ const TEMPLATES = [
   { img:"k48", name:"Sky & White Stripe Kit",   cat:"soccer",     desc:"Sky blue and white stripes with navy shorts and black socks." },
   { img:"k49", name:"Pink & Sky Blend Kit",     cat:"soccer",     desc:"Pink and sky blue blended print with black shorts and pink socks." },
   { img:"k50", name:"Red & Navy Cross Kit",     cat:"soccer",     desc:"Red shirt with a navy and white cross, white shorts and red socks." },
+  { img:"k104", name:"Midnight Purple Fade Kit", cat:"soccer",     desc:"Dark navy shirt fading to purple, with purple shorts and socks." },
+  { img:"k105", name:"Red & Blue Stripe Kit",    cat:"soccer",     desc:"Red and blue graded stripes with navy shorts and socks." },
+  { img:"k106", name:"Red Polo Kit",             cat:"soccer",     desc:"Red polo shirt with white trim, white shorts and red socks." },
+  { img:"k107", name:"Yellow & Black Kit",       cat:"soccer",     desc:"Yellow shirt with black trim, black shorts and yellow socks." },
+  { img:"k108", name:"White & Navy Polo Kit",    cat:"soccer",     desc:"White shirt with navy and red trim, navy shorts and white socks." },
+  { img:"k109", name:"Red Tonal Stripe Kit",     cat:"soccer",     desc:"All-red kit with fine tonal stripes and white trim." },
+  { img:"k110", name:"Royal Wave Kit",           cat:"soccer",     desc:"Royal blue kit with tonal waves and red side stripes." },
+  { img:"k111", name:"White & Pink Trim Kit",    cat:"soccer",     desc:"White kit with dark green edges and pink shoulder lines." },
+  { img:"k112", name:"Magenta Kit",              cat:"soccer",     desc:"All-magenta kit with white trim." },
+  { img:"k113", name:"Black & White Polo Kit",   cat:"soccer",     desc:"Black and white stripes with a white polo collar and gold detail." },
+  { img:"k114", name:"Deep Teal Kit",            cat:"soccer",     desc:"Dark teal shirt with white shoulder lines, teal shorts and socks." },
+  { img:"k115", name:"Sky Marble Kit",           cat:"soccer",     desc:"Sky blue marbled shirt with navy trim, sky shorts and socks." },
+  { img:"k116", name:"Red Centre Panel Kit",     cat:"soccer",     desc:"White shirt with a wide red centre panel, white shorts and socks." },
+  { img:"k117", name:"Pink & Black Kit",         cat:"soccer",     desc:"Pink shirt with black trim, black shorts and pink socks." },
+  { img:"k118", name:"White Pinstripe Kit",      cat:"soccer",     desc:"White shirt with navy pinstripes, navy shorts and white socks." },
+  { img:"k119", name:"Blue & Black Stripe Kit",  cat:"soccer",     desc:"Blue and black stripes with black shorts and blue socks." },
+  { img:"k120", name:"Royal & Gold Polo Kit",    cat:"soccer",     desc:"Royal blue polo kit with slim gold piping." },
+  { img:"k121", name:"Black & Lime Kit",         cat:"soccer",     desc:"Black tonal-print shirt with lime trim, black shorts and socks." },
+  { img:"k122", name:"White & Red Trim Kit",     cat:"soccer",     desc:"White shirt with red trim, black shorts and white socks." },
+  { img:"k123", name:"Red & White Stripe Kit",   cat:"soccer",     desc:"Red and white stripes with navy trim, blue shorts and red socks." },
+  { img:"k124", name:"White & Navy Kit",         cat:"soccer",     desc:"White shirt with navy side panels, navy shorts and white socks." },
+  { img:"k125", name:"Black & Gold Polo Kit",    cat:"soccer",     desc:"Black polo kit with a patterned gold collar and gold piping." },
+  { img:"k126", name:"Neon Streak Kit",          cat:"soccer",     desc:"Navy shirt with orange and purple light streaks, navy shorts and socks." },
+  { img:"k127", name:"Red Confetti Kit",         cat:"soccer",     desc:"Red shirt with scattered line graphics, red shorts and socks." },
+  { img:"k128", name:"Red & White Sleeve Kit",   cat:"soccer",     desc:"Red shirt with white sleeves, white shorts and red socks." },
+  { img:"k129", name:"Sky Blue Kit",             cat:"soccer",     desc:"Sky blue shirt with white trim, pale blue shorts and sky socks." },
+  { img:"k130", name:"Blue Arrow Kit",           cat:"soccer",     desc:"Blue arrow-print shirt with yellow and red trim, navy shorts and socks." },
+  { img:"k131", name:"Red & Black Stripe Kit",   cat:"soccer",     desc:"Wide red and black stripes with black shorts and red socks." },
+  { img:"k132", name:"Black & Yellow Kit",       cat:"soccer",     desc:"Black tonal-print shirt with yellow trim, black shorts and socks." },
   { img:"k01", name:"Classic Stripes Kit",    cat:"soccer",     desc:"Red & white striped shirt with navy shorts and matching socks." },
   { img:"k02", name:"Violet Sash Kit",        cat:"soccer",     desc:"Deep purple kit with a bold pink sash and halftone detail." },
   { img:"k06", name:"Prism Kit",              cat:"soccer",     desc:"Full kit with a geometric prism print across shirt, shorts and socks." },
@@ -795,6 +876,8 @@ const TEMPLATES = [
   { img:"k15", name:"Royal Stripe Kit",       cat:"soccer",     desc:"Royal blue & white stripes with patterned sleeves." },
   { img:"k16", name:"White & Gold Kit",       cat:"soccer",     desc:"Clean white kit with black and gold flame trims." },
   { img:"k21", name:"Black & Gold Kit",       cat:"soccer",     desc:"Premium black kit with metallic gold accents." },
+  { img:"k102", name:"Blue Mesh Stripe Jersey",  cat:"jerseys",    desc:"Blue jersey with dark mesh stripes and neon yellow trim." },
+  { img:"k103", name:"Aqua Fade Jersey",         cat:"jerseys",    desc:"Aqua jersey with fading navy centre and side stripes." },
   { img:"k05", name:"Storm Blue Jersey",      cat:"jerseys",    desc:"Navy jersey with electric blue brush-stroke graphics." },
   { img:"k04", name:"Amethyst Jersey",        cat:"jerseys",    desc:"Purple jersey with a crystal texture and striped shoulders." },
   { img:"k12", name:"Volt Jersey",            cat:"jerseys",    desc:"High-visibility lime jersey with blue speed lines." },
@@ -804,6 +887,8 @@ const TEMPLATES = [
   { img:"k18", name:"Velocity Basketball Set",cat:"basketball", desc:"Black & royal blue jersey and shorts with angular graphics." },
   { img:"k10", name:"Shatter Basketball Set", cat:"basketball", desc:"Black set with red and white shattered-glass panels." },
   { img:"k17", name:"Fade Basketball Set",    cat:"basketball", desc:"White-to-purple gradient jersey with matching shorts." },
+  { img:"k100", name:"Pink Swirl Kit",           cat:"women",      desc:"Fitted women's kit in pink and lime swirls with white shorts." },
+  { img:"k101", name:"Green Leaf Kit",           cat:"women",      desc:"Fitted women's kit in green with a white leaf print and white shorts." },
   { img:"k08", name:"Burgundy & Gold Kit",    cat:"women",      desc:"Fitted women's kit in burgundy and black with gold detailing." },
   { img:"k09", name:"Midnight & Gold Kit",    cat:"women",      desc:"Fitted women's kit in navy with white brush strokes and gold trim." },
   { img:"k07", name:"Sky Stripe Kit",         cat:"women",      desc:"Fitted women's kit in sky blue and white stripes." },
@@ -883,16 +968,31 @@ $("#grid").innerHTML = TEMPLATES.map((t,i)=>`
     </div>
   </article>`).join("");
 
+const PAGE = 24; // designs shown before "Show more"
+let filter = "all", shown = PAGE;
+function layoutGrid(){
+  const match = $$("#grid .card").filter(c=>filter==="all" || c.dataset.cat===filter);
+  $$("#grid .card").forEach(c=>c.classList.add("hidden"));
+  match.slice(0,shown).forEach(c=>c.classList.remove("hidden"));
+  const left = match.length-shown;
+  $("#moreBtn").hidden = left<=0;
+  $("#moreBtn").textContent = `Show more designs (${left})`;
+  return match.slice(0,shown);
+}
+layoutGrid();
 function applyFilter(f){
+  filter = f; shown = PAGE;
   $$("#filters .chip").forEach(c=>c.classList.toggle("on",c.dataset.f===f));
-  const cards = $$("#grid .card");
-  gsap.to(cards,{opacity:0,y:20,duration:.2,onComplete(){
-    cards.forEach(c=>c.classList.toggle("hidden", f!=="all" && c.dataset.cat!==f));
-    const vis = cards.filter(c=>!c.classList.contains("hidden"));
-    gsap.fromTo(vis,{opacity:0,y:40},{opacity:1,y:0,duration:.7,stagger:.05,ease:"expo.out"});
+  gsap.to($$("#grid .card"),{opacity:0,y:20,duration:.2,onComplete(){
+    gsap.fromTo(layoutGrid(),{opacity:0,y:40},{opacity:1,y:0,duration:.7,stagger:.03,ease:"expo.out"});
     ScrollTrigger.refresh();
   }});
 }
+$("#moreBtn").addEventListener("click",()=>{
+  const from = shown; shown += PAGE;
+  gsap.fromTo(layoutGrid().slice(from),{opacity:0,y:40},{opacity:1,y:0,duration:.7,stagger:.03,ease:"expo.out",overwrite:true});
+  ScrollTrigger.refresh();
+});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b) applyFilter(b.dataset.f);});
 $("#catsTrack").addEventListener("click",e=>{
   const c=e.target.closest(".cat[data-cat]"); if(!c) return;
